@@ -38,5 +38,9 @@
     "type": "git",
     "url": "https://github.com/Z4YT0N/OpenGrokBotBot"
   },
-  "homepage": "https://github.com/Z4YT0N/OpenGrokBotBot"
+  "homepage": "https://github.com/Z4YT0N/OpenGrokBotBot",
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  }
 }
