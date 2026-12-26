@@ -33,7 +33,12 @@ if (HOST !== '127.0.0.1' && HOST !== 'localhost' && !TOKEN) {
 
 /** OPENGROKBOT_TEAM / OPENGROKBOT_DATA let you run a second, separate office (demos, tests) from the same install. */
 const teamFile = process.env.OPENGROKBOT_TEAM ? path.resolve(process.env.OPENGROKBOT_TEAM) : path.join(root, 'team.json')
-if (!existsSync(teamFile)) copyFileSync(path.join(root, 'team.example.json'), teamFile)
+if (!existsSync(teamFile)) {
+  if (process.env.OPENGROKBOT_TEAM) {
+    throw new Error(`[opengrokbot] Configured team file not found: ${teamFile}. Check Render Secret Files.`)
+  }
+  copyFileSync(path.join(root, 'team.example.json'), teamFile)
+}
 const dataDir = process.env.OPENGROKBOT_DATA ? path.resolve(process.env.OPENGROKBOT_DATA) : path.join(root, 'data')
 const uploadsDir = path.join(dataDir, 'uploads')
 mkdirSync(uploadsDir, { recursive: true })
